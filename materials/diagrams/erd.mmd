@@ -1,0 +1,38 @@
+erDiagram
+  direction LR
+
+  REQUEST["Заявка"] {
+    uuid id PK
+    uuid patient_id "ID профиля"
+    string policy_number
+    string clinic_id
+    string service_id
+    string status
+    datetime created_at
+    datetime confirmed_at "NULL до подтверждения"
+  }
+
+  APPROVAL["Согласование"] {
+    uuid request_id PK, FK "Ссылка на REQUEST.id"
+    string insurer_ref "NULL до получения номера"
+    string coverage
+    string payment_status
+    boolean letter_required "NULL до решения"
+  }
+
+  LETTER["Гарантийное письмо"] {
+    uuid request_id PK, FK "Ссылка на APPROVAL.request_id"
+    string file_ref
+    datetime clinic_received_at "NULL до подтверждения получения"
+  }
+
+  BOOKING["Запись в клинику"] {
+    uuid request_id PK, FK "Ссылка на REQUEST.id"
+    string slot_id
+    string clinic_booking_id "NULL до подтверждения"
+    string status
+  }
+
+  REQUEST ||--o| APPROVAL : "проходит"
+  APPROVAL ||--o| LETTER : "может потребовать"
+  REQUEST ||--o| BOOKING : "оформляет"
