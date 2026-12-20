@@ -6,7 +6,7 @@
 
 Страховая определяет покрытие и согласует оплату. Клиника отвечает за слоты и подтверждение приема. Приложение хранит и показывает общий статус заявки.
 
-![](/Users/anton/Library/Application%20Support/marktext/images/2026-12-20-18-34-28-image.png)
+![](diagrams/с1.png)
 
 ```text
 flowchart LR
@@ -20,7 +20,7 @@ flowchart LR
 
 ### C2. Вариант А. Интеграции в сервере приложения
 
-![](/Users/anton/Library/Application%20Support/marktext/images/2026-12-20-18-38-28-image.png)
+![](diagrams/с2-a.png)
 
 ```text
 flowchart LR
@@ -40,7 +40,7 @@ flowchart LR
 
 ### C2. Вариант Б. Отдельный сервис интеграций
 
-![](/Users/anton/Library/Application%20Support/marktext/images/2026-12-20-18-41-31-image.png)
+![](diagrams/с2-b.png)
 
 ```text
 flowchart LR
@@ -74,7 +74,7 @@ flowchart LR
 
 На схеме показан вариант А. Сначала страховая согласует оплату, затем пациент выбирает время. Так слот не нужно удерживать, пока страховая рассматривает заявку.
 
-![](/Users/anton/Library/Application%20Support/marktext/images/2026-12-20-18-54-33-image.png)
+![](diagrams/sequence.png)
 
 ```text
 @startuml
@@ -135,7 +135,7 @@ end
 
 ## 3. Модель данных
 
-![](/Users/anton/Library/Application%20Support/marktext/images/2026-12-20-19-04-48-image.png)
+![](diagrams/erd.png)
 
 ```text
 erDiagram
